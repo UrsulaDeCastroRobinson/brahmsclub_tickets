@@ -13,10 +13,12 @@ const description = (
       Brahms grew up in the Gängeviertel district of Hamburg; a docklands district with a bustling residential and entertainment area for thousands of dockworker and seafaring families. Brahms' first audiences as a pianist were in the dockside pubs playing popular music. Brahms went on to create sublime music that has been described as providing "wondrous glimpses of the secret world of spirits" .<br /><br />
       We are honoured to bring the second complete Brahms chamber works cycle to the residents of Limehouse and the wider Docklands area with generous support of The Royal Foundation of St Katharine.
     </div>
-    <Link className="schedule-link" href="/schedule">View Event Schedule</Link>
-    <Link className="schedule-link" href="/venue-piano">Venue/Piano</Link>
-    <Link className="schedule-link" href="/why-brahms">Why Brahms</Link>
-    <Link className="schedule-link" href="/people">People</Link>
+    <nav className="landing-links" aria-label="Brahms Club pages">
+      <Link className="schedule-link" href="/schedule">Tickets/Schedule</Link>
+      <Link className="schedule-link" href="/venue-piano">Venue/Piano</Link>
+      <Link className="schedule-link" href="/why-brahms">Why Brahms</Link>
+      <Link className="schedule-link" href="/people">People</Link>
+    </nav>
     <div className="club-description">
       <br />
       Contact: contact@brahmsclub.org
