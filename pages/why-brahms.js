@@ -7,7 +7,7 @@ export default function WhyBrahms() {
   return (
     <ResponsiveContainer>
       <main className={styles.page}>
-        <h1 className="club-title">Why Brahms</h1>
+        <h1 className={`club-title ${styles.title}`}>Why Brahms</h1>
         <article className={styles.essay}>
           <p>There are two harbours in this story.</p>
 
