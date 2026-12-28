@@ -138,19 +138,7 @@ export default function Booking() {
               (link)
             </a>
 			 <br />
-			All proceeds go towards our supported charities: Ilumina Music&nbsp;
-            <a href="https://iluminamusic.com/en/about-top" target="_blank" rel="noopener noreferrer">
-              (link)
-            </a>
-            {" , IMS Prussia Cove "}
-            <a href="https://www.i-m-s.org.uk/about-us/our-mission/" target="_blank" rel="noopener noreferrer">
-              (link)
-            </a>
-            {" and The Royal Foundation of St Katharine "}
-            <a href="https://www.rfsk.org.uk/about" target="_blank" rel="noopener noreferrer">
-              (link)
-            </a>
-            .
+			All proceeds go towards our supported charities.
           </em>
 		  <div>
 		   <em>
