@@ -1,6 +1,7 @@
 import React from "react";
 import ResponsiveContainer from "../components/ResponsiveContainer";
 import Link from "next/link";
+import { isPastConcert } from "../lib/schedule-date";
 
 const SCHEDULE_CSV_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEP4_qu1WFQ9JqiKTu_ILKCWmxbzZXL1RO5rOZSYBGjLs0lHgFFz0T4yWJlh7rmagQsLjHqPNV2wTd/pub?output=csv";
@@ -94,7 +95,7 @@ function splitCellValues(value) {
     .filter(Boolean);
 }
 
-function extractConcerts(rows) {
+function extractConcerts(rows, now) {
   if (!rows.length) return [];
 
   const [header, ...dataRows] = rows;
@@ -128,6 +129,7 @@ function extractConcerts(rows) {
       const concert = groupedConcerts.get(dateKey) || {
         date: currentDate,
         dateKey,
+        isPast: isPastConcert(parsedDate, now),
         repertoire: [],
         performers: [],
       };
@@ -152,7 +154,7 @@ export async function getStaticProps() {
     }
 
     const csvText = await response.text();
-    const concerts = extractConcerts(parseCsv(csvText));
+    const concerts = extractConcerts(parseCsv(csvText), new Date());
 
     return {
       props: {
@@ -197,7 +199,7 @@ export default function Schedule({ concerts, hasLoadError }) {
             </thead>
             <tbody>
               {concerts.length > 0 ? (
-                concerts.map(({ date, dateKey, repertoire, performers }) => (
+                concerts.map(({ date, dateKey, isPast, repertoire, performers }) => (
                   <tr key={dateKey}>
                     <td>{date} 2pm</td>
                     <td>
@@ -217,16 +219,20 @@ export default function Schedule({ concerts, hasLoadError }) {
                       ))}
                     </td>
                     <td>
-                      <Link
-                        href={{
-                          pathname: "/booking",
-                          query: { date }
-                        }}
-                        className="book-btn"
-                        style={{ display: "inline-block", textDecoration: "none" }}
-                      >
-                        Book Tickets
-                      </Link>
+                      {isPast ? (
+                        <button className="book-btn" type="button" disabled>Sold Out</button>
+                      ) : (
+                        <Link
+                          href={{
+                            pathname: "/booking",
+                            query: { date }
+                          }}
+                          className="book-btn"
+                          style={{ display: "inline-block", textDecoration: "none" }}
+                        >
+                          Book Tickets
+                        </Link>
+                      )}
                     </td>
                   </tr>
                 ))
