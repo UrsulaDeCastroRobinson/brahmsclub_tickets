@@ -5,7 +5,11 @@
   box-sizing: border-box;
   padding: 2.5em 1em;
   color: #fff;
-  background: linear-gradient(rgba(17, 22, 27, 0.45), rgba(17, 22, 27, 0.45)), url("/images/wanderer-clouds.jpg") center top / cover no-repeat;
+  background-image: linear-gradient(rgba(17, 22, 27, 0.45), rgba(17, 22, 27, 0.45)), url("/images/wanderer-clouds.jpg");
+  background-position: center top;
+  /* Match the 1018:338 cloud image's viewport-cover scale without fixing it to the viewport. */
+  background-size: 100% 100%, max(100%, 301.1834vh) auto;
+  background-repeat: no-repeat, repeat-y;
 }
 
 .page::after {
@@ -13,7 +17,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url("/images/wanderer-clouds.jpg") center top / cover no-repeat;
+  background: url("/images/wanderer-clouds.jpg") center top / max(100%, 301.1834vh) auto repeat-y;
   mix-blend-mode: multiply;
   opacity: 0.1;
 }
