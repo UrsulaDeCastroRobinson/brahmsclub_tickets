@@ -1,0 +1,71 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 2.5em 1em;
+  color: #fff;
+  background: linear-gradient(rgba(17, 22, 27, 0.45), rgba(17, 22, 27, 0.45)), url("/images/wanderer-clouds.jpg") center / cover fixed;
+}
+
+.section {
+  max-width: 900px;
+  margin: 0 auto 2em;
+  padding: 1.5em;
+  border-radius: 0.7em;
+  background: rgba(17, 22, 27, 0.86);
+  line-height: 1.7;
+}
+
+.section h2 {
+  margin: 0 0 1em;
+  text-align: center;
+  font-family: 'Montserrat', 'Arial', sans-serif;
+}
+
+.section p {
+  margin: 1.25em 0 0;
+}
+
+.pianoImage {
+  display: block;
+  width: min(100%, 438px);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0.4em;
+}
+
+.venueImages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+  align-items: start;
+}
+
+.venueImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.4em;
+}
+
+.venueImage:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 1.5em 0.75em;
+    background-attachment: scroll;
+  }
+
+  .section {
+    padding: 1em;
+  }
+
+  .venueImages {
+    grid-template-columns: 1fr;
+  }
+
+  .venueImage:first-child {
+    grid-column: auto;
+  }
+}
