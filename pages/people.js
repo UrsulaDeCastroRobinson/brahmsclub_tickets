@@ -19,7 +19,7 @@ export default function People() {
             className={styles.portrait}
             priority
           />
-          <p>Jennifer Lee is the Artistic Director of the Brahms Club.</p>
+          <p>Jennifer Lee (DMA., MMP (Guildhall Artist)) is the Brahms Club's Artistic Director.</p>
           <p>Jennifer Lee, DMA., MMP (Guildhall Artist)</p>
           <p>Since her critically acclaimed solo debut at Purcell Room, Southbank Centre (London), Ms. Lee continues to perform extensively at major venues in UK and abroad as a recitalist and chamber musician. She was successful in winning prizes at the 8th Scottish International Piano Competition, Royal Overseas League Competition, 2011 Dudley International Piano Competition, 2010 Academie Internationale de Musique Maurice Ravel, Myra Hess Award (MBF), Making Music Awards and First Prize at the Eastbourne Symphony Young Soloists Competition among others. She has recently completed her doctorate degree sponsored by Creative New Zealand at the Guildhall School of Music and Drama and City University London. Also a keen teacher, Jennifer has given lectures and masterclasses in the UK and New Zealand.</p>
         </article>
