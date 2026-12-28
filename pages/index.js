@@ -14,6 +14,9 @@ const description = (
       We are honoured to bring the second complete Brahms chamber works cycle to the residents of Limehouse and the wider Docklands area with generous support of The Royal Foundation of St Katharine.
     </div>
     <Link className="schedule-link" href="/schedule">View Event Schedule</Link>
+    <Link className="schedule-link" href="/venue-piano">Venue/Piano</Link>
+    <Link className="schedule-link" href="/why-brahms">Why Brahms</Link>
+    <Link className="schedule-link" href="/people">People</Link>
     <div className="club-description">
       <br />
       Contact: contact@brahmsclub.org
