@@ -4,8 +4,6 @@ import Link from "next/link";
 
 const SCHEDULE_CSV_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEP4_qu1WFQ9JqiKTu_ILKCWmxbzZXL1RO5rOZSYBGjLs0lHgFFz0T4yWJlh7rmagQsLjHqPNV2wTd/pub?output=csv";
-const DISPLAY_CUTOFF = new Date(2027, 3, 18);
-
 function normalizeHeader(value = "") {
   return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
 }
@@ -70,19 +68,6 @@ function getCellValue(row, index) {
   return (row[index] || "").trim();
 }
 
-function parseDate(value) {
-  const trimmedValue = value.trim();
-  const dayFirstMatch = trimmedValue.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/);
-
-  if (dayFirstMatch) {
-    const [, day, month, year] = dayFirstMatch;
-    return new Date(Number(year), Number(month) - 1, Number(day));
-  }
-
-  const parsed = new Date(trimmedValue);
-  return Number.isNaN(parsed.getTime()) ? null : parsed;
-}
-
 function splitCellValues(value) {
   return value
     .split(/\r?\n|\s*;\s*/)
@@ -97,40 +82,34 @@ function extractConcerts(rows) {
   const dateIndex = getColumnIndex(header, ["date", "concert date", "concert dates"]);
   const repertoireIndex = getColumnIndex(header, ["repertoire", "work"]);
   const performersIndex = getColumnIndex(header, ["performer", "performers", "artist", "artists"]);
+  const normalizedHeader = header.map(normalizeHeader);
+  const likelyHeaderRow = normalizedHeader.some(value =>
+    ["date", "repertoire", "work", "performer", "performer", "artist"].some(label =>
+      value.includes(label)
+    )
+  );
+  const actualDataRows = likelyHeaderRow ? dataRows : [header, ...dataRows];
   const resolvedDateIndex = dateIndex >= 0 ? dateIndex : 0;
   const resolvedRepertoireIndex = repertoireIndex >= 0 ? repertoireIndex : 1;
   const resolvedPerformersIndex = performersIndex >= 0 ? performersIndex : 2;
-  const groupedConcerts = new Map();
   let currentDate = "";
 
-  dataRows
+  return actualDataRows
     .filter(row => row.some(cell => (cell || "").trim() !== ""))
-    .forEach(row => {
+    .map((row, index) => {
       const rowDate = getCellValue(row, resolvedDateIndex);
       if (rowDate) currentDate = rowDate;
-      if (!currentDate) return;
+      const date = rowDate || currentDate || "TBD";
+      const repertoireValues = splitCellValues(getCellValue(row, resolvedRepertoireIndex));
+      const performerValues = splitCellValues(getCellValue(row, resolvedPerformersIndex));
 
-      const parsedDate = parseDate(currentDate);
-      if (!parsedDate || parsedDate > DISPLAY_CUTOFF) return;
-
-      const dateKey = `${parsedDate.getFullYear()}-${parsedDate.getMonth()}-${parsedDate.getDate()}`;
-      const concert = groupedConcerts.get(dateKey) || {
-        date: currentDate,
-        dateKey,
-        repertoire: [],
-        performers: [],
+      return {
+        date,
+        dateKey: `${date}-${index}`,
+        repertoire: repertoireValues.length ? repertoireValues : ["TBD"],
+        performers: performerValues.length ? performerValues : ["TBD"],
       };
-
-      concert.repertoire.push(...splitCellValues(getCellValue(row, resolvedRepertoireIndex)));
-      concert.performers.push(...splitCellValues(getCellValue(row, resolvedPerformersIndex)));
-      groupedConcerts.set(dateKey, concert);
     });
-
-  return Array.from(groupedConcerts.values()).map(concert => ({
-    ...concert,
-    repertoire: concert.repertoire.length ? [...new Set(concert.repertoire)] : ["TBD"],
-    performers: concert.performers.length ? [...new Set(concert.performers)] : ["TBD"],
-  }));
 }
 
 export async function getStaticProps() {
