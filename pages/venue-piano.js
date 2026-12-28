@@ -12,13 +12,15 @@ export default function VenuePiano() {
 
         <section className={styles.section}>
           <h2>Piano</h2>
-          <Image
-            src="/images/bluthner-clouds.png"
-            alt="Blüthner grand piano against a cloudy sky"
-            width={1484}
-            height={1060}
-            className={styles.pianoImage}
-          />
+          <div className={styles.pianoStage}>
+            <Image
+              src="/images/bluthner-cutout.png"
+              alt="Blüthner grand piano against the Wanderer cloud background"
+              width={1484}
+              height={1060}
+              className={styles.pianoImage}
+            />
+          </div>
           <p>
             The Brahms Club has supported St Katharines with the acquisition of a fine Blüthner grand piano. This 1924 instrument was recently restored. Its round, singing middle register and luminous upper register make this instrument especially well suited to Brahms&apos; chamber works
           </p>

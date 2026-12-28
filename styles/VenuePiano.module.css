@@ -27,10 +27,16 @@
 
 .pianoImage {
   display: block;
-  width: min(100%, 438px);
+  width: 100%;
   height: auto;
+}
+
+.pianoStage {
+  width: min(100%, 700px);
   margin: 0 auto;
+  overflow: hidden;
   border-radius: 0.4em;
+  background: url("/images/wanderer-clouds.jpg") center / cover no-repeat;
 }
 
 .venueImages {
