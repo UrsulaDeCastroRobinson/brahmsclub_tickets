@@ -13,10 +13,10 @@ export default function VenuePiano() {
         <section className={styles.section}>
           <h2>Piano</h2>
           <Image
-            src="/images/bluthner.jpg"
-            alt="Blüthner grand piano"
-            width={438}
-            height={600}
+            src="/images/bluthner-clouds.png"
+            alt="Blüthner grand piano against a cloudy sky"
+            width={1484}
+            height={1060}
             className={styles.pianoImage}
           />
           <p>
@@ -41,6 +41,18 @@ export default function VenuePiano() {
               height={802}
               className={styles.venueImage}
             />
+          </div>
+          <p>
+            Founded in 1147 by Queen Matilda, the Royal Foundation of St Katharine is one of England’s oldest religious foundations. Originally established beside the Tower of London to care for the poor and infirm, it enjoys the rare ecclesiastical status of a Royal Peculiar, a distinction it shares with Westminster Abbey and St George’s Chapel, Windsor. Although belonging to the Anglican tradition, it falls directly under the jurisdiction of the Crown rather than that of a diocesan bishop, reflecting its historic royal patronage and ecclesiastical independence.
+          </p>
+          <p>
+            Today, nestled within peaceful gardens in Limehouse, the Foundation continues its centuries-old mission of worship, hospitality and charitable service. Its Grade II* listed chapel, with medieval choir stalls, oak panelling and intimate proportions, offers an atmospheric setting for chamber music. The audience sit around the central rosette in close communion with the performers and, we sometimes sense, the Great Man: Brahms.
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2>Directions</h2>
+          <div className={styles.directions}>
             <Image
               src="/images/map.jpg"
               alt="Map showing the Royal Foundation of St Katharine and Limehouse station"
@@ -50,10 +62,7 @@ export default function VenuePiano() {
             />
           </div>
           <p>
-            Founded in 1147 by Queen Matilda, the Royal Foundation of St Katharine is one of England’s oldest religious foundations. Originally established beside the Tower of London to care for the poor and infirm, it enjoys the rare ecclesiastical status of a Royal Peculiar, a distinction it shares with Westminster Abbey and St George’s Chapel, Windsor. Although belonging to the Anglican tradition, it falls directly under the jurisdiction of the Crown rather than that of a diocesan bishop, reflecting its historic royal patronage and ecclesiastical independence.
-          </p>
-          <p>
-            Today, nestled within peaceful gardens in Limehouse, the Foundation continues its centuries-old mission of worship, hospitality and charitable service. Its Grade II* listed chapel, with medieval choir stalls, oak panelling and intimate proportions, offers an atmospheric setting for chamber music. The audience sit around the central rosette in close communion with the performers and, we sometimes sense, the Great Man: Brahms.
+            Address: 2 Butcher Row, London E14 8DS. Closest station: Limehouse DLR. Parking: yes at venue.
           </p>
         </section>
 

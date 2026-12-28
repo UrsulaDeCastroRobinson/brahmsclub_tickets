@@ -51,6 +51,11 @@
   grid-column: 1 / -1;
 }
 
+.directions {
+  max-width: 743px;
+  margin: 0 auto;
+}
+
 @media (max-width: 600px) {
   .page {
     padding: 1.5em 0.75em;
