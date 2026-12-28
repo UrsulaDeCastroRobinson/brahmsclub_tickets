@@ -1,14 +1,25 @@
 .page {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   box-sizing: border-box;
   padding: 2.5em 1em;
   color: #fff;
-  background: linear-gradient(rgba(17, 22, 27, 0.72), rgba(17, 22, 27, 0.72)), url("/images/wanderer-clouds.jpg") center / cover fixed;
+  background: linear-gradient(rgba(17, 22, 27, 0.45), rgba(17, 22, 27, 0.45)), url("/images/wanderer-clouds.jpg") center top / cover no-repeat;
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/images/wanderer-clouds.jpg") center top / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.1;
 }
 
 .page .title {
   color: #fff7e1;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
 .essay {
@@ -21,7 +32,6 @@
   line-height: 1.8;
   letter-spacing: 0.01em;
   text-align: left;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 
 .essay p {
@@ -32,32 +42,15 @@
   margin-bottom: 0;
 }
 
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .essay p,
-  .page .title {
-    background-image: linear-gradient(rgba(255, 247, 225, 0.91), rgba(255, 247, 225, 0.91)), url("/images/wanderer-clouds.jpg");
-    background-size: auto, 509px 169px;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
-  }
-}
-
 @media (forced-colors: active) {
-  .essay p,
-  .page .title {
-    background: none;
-    -webkit-text-fill-color: currentColor;
-    filter: none;
+  .page::after {
+    display: none;
   }
 }
 
 @media (max-width: 600px) {
   .page {
     padding: 1.5em 0.75em;
-    background-attachment: scroll;
   }
 
   .essay {
