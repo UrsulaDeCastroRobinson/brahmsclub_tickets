@@ -1,0 +1,33 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 2.5em 1em;
+  color: #fff;
+  background: linear-gradient(rgba(17, 22, 27, 0.45), rgba(17, 22, 27, 0.45)), url("/images/wanderer-clouds.jpg") center / cover fixed;
+}
+
+.profile {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5em;
+  border-radius: 0.7em;
+  background: rgba(17, 22, 27, 0.86);
+  line-height: 1.6;
+}
+
+.profile h2 {
+  margin: 0 0 1em;
+  text-align: center;
+}
+
+.profile h2 span {
+  font-size: 0.75em;
+  font-weight: normal;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.4em;
+}
