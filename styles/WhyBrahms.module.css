@@ -1,0 +1,42 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 2.5em 1em;
+  color: #fff;
+  background: linear-gradient(rgba(17, 22, 27, 0.42), rgba(17, 22, 27, 0.42)), url("/images/wanderer-clouds.jpg") center / cover fixed;
+}
+
+.essay {
+  max-width: 900px;
+  margin: 0 auto 2em;
+  padding: 1.75em 2em;
+  border-radius: 0.7em;
+  background: rgba(17, 22, 27, 0.72);
+  color: #fff7e1;
+  font-family: 'Lora', serif;
+  font-size: 1.05em;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.essay p {
+  margin: 0 0 1.35em;
+}
+
+.essay p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 1.5em 0.75em;
+    background-attachment: scroll;
+  }
+
+  .essay {
+    padding: 1.25em 1em;
+    font-size: 0.95em;
+  }
+}
