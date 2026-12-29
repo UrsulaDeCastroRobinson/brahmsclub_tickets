@@ -14,10 +14,10 @@ export default function VenuePiano() {
           <h2>Piano</h2>
           <div className={styles.pianoStage}>
             <Image
-              src="/images/bluthner-painting.png"
-              alt="Blüthner grand piano against the Wanderer cloud background"
-              width={1484}
-              height={1060}
+              src="/images/piano-oil-painting.png"
+              alt="Oil-painted image of the grand piano in the chapel"
+              width={1448}
+              height={1086}
               className={styles.pianoImage}
             />
           </div>
