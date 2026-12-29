@@ -32,6 +32,27 @@ body, html, #root, .responsive-container {
 .landing-root .fade-image-bg {
   height: 100%;
 }
+.landing-root {
+  isolation: isolate;
+}
+.landing-root .fade-image-bg.fade-in {
+  opacity: 0.55;
+}
+.landing-root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: url("/images/wanderer.jpg") center / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.1;
+}
+@media (forced-colors: active) {
+  .landing-root::after {
+    display: none;
+  }
+}
 
 .landing-black-bg {
   background: #000 !important;
@@ -72,7 +93,6 @@ body, html, #root, .responsive-container {
 .landing-content {
   position: relative;
   z-index: 3;
-  background: rgba(0,0,0,0.1);
   margin: 1em auto 0 auto;
   max-width: 800px;
   padding: 2em 1em 2em 1em;
@@ -95,6 +115,18 @@ body, html, #root, .responsive-container {
   font-size: 1em;
   line-height: 1.6;
   margin-bottom: 2em;
+}
+.landing-content .club-title,
+.landing-content .club-subtitle,
+.landing-content .club-description {
+  color: #fff7e1;
+  letter-spacing: 0.01em;
+}
+.landing-content .club-title {
+  letter-spacing: 0.03em;
+}
+.landing-content .club-description {
+  line-height: 1.8;
 }
 .schedule-link, .back-link {
   display: block;
