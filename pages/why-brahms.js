@@ -12,7 +12,7 @@ export default function WhyBrahms() {
           <p>This story has two harbours.</p>
 
           <p>
-            Brahms was invited to England in 1877 to receive an honorary doctorate. Sir Charles Villiers Stanford recorded that “Curiously enough he told Mr. John Farmer that his chief interest in London would be to explore the East End and the Docks.” Perhaps he imagined something like his childhood Hamburg: the forests of masts, the drifting mist, the bustling pubs. The journey never took place. Now his music calls us here.
+            Brahms was invited to England in 1877 to receive an honorary doctorate. Sir Charles Villiers Stanford recorded that “Curiously enough he told Mr. John Farmer that his chief interest in London would be to explore the East End and the Docks.” Perhaps he imagined something like his childhood Hamburg: the forests of masts, the drifting mist, the bustling pubs. The journey never took place. Yet now his music calls us here.
           </p>
 
           <p>
@@ -24,7 +24,7 @@ export default function WhyBrahms() {
           </p>
 
           <p>
-            It seemed Spirit was evaporating. But the Romantics knew it is always there.
+            It seemed Spirit was evaporating. But the Romantics knew it always remains.
           </p>
 
           <p>
@@ -48,7 +48,7 @@ export default function WhyBrahms() {
           </p>
 
           <p>
-            Beneath the dark oak panelling in St Katharines, an ancient dance stirs within the music of Brahms, carrying the memory of centuries. Other souls, long departed, they too felt its rhythm. And here, on the shores of our glowing harbour, Brahms now affords us glimpses of the enchanted world which he doggedly explored in defiance of the bleaching light of reason.
+            Beneath the dark oak panelling in St Katharines, an ancient dance continues within the music of Brahms, carrying the memory of centuries. Other souls, long departed, they too felt its rhythm. And here, on the shores of our glowing harbour, Brahms now affords us glimpses of the enchanted world which he doggedly explored in defiance of the bleaching light of reason.
           </p>
         </article>
         <Link className="back-link" href="/">← Back to Home</Link>
