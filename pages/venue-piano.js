@@ -8,13 +8,13 @@ export default function VenuePiano() {
   return (
     <ResponsiveContainer>
       <main className={styles.page}>
-        <h1 className="club-title">Venue / Piano</h1>
+        <h1 className={`club-title ${styles.title}`}>Venue / Piano</h1>
 
         <section className={styles.section}>
           <h2>Piano</h2>
           <div className={styles.pianoStage}>
             <Image
-              src="/images/bluthner-cutout.png"
+              src="/images/bluthner-painting.png"
               alt="Blüthner grand piano against the Wanderer cloud background"
               width={1484}
               height={1060}
@@ -30,17 +30,17 @@ export default function VenuePiano() {
           <h2>Venue</h2>
           <div className={styles.venueImages}>
             <Image
-              src="/images/chapel.jpg"
+              src="/images/chapel-painting.png"
               alt="The chapel at the Royal Foundation of St Katharine"
-              width={1000}
-              height={667}
+              width={1535}
+              height={1024}
               className={styles.venueImage}
             />
             <Image
-              src="/images/rfsk.jpg"
+              src="/images/rfsk-painting.png"
               alt="Gardens at the Royal Foundation of St Katharine"
-              width={1200}
-              height={802}
+              width={1534}
+              height={1025}
               className={styles.venueImage}
             />
           </div>
