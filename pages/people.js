@@ -8,14 +8,14 @@ export default function People() {
   return (
     <ResponsiveContainer>
       <main className={styles.page}>
-        <h1 className="club-title">People</h1>
+        <h1 className={`club-title ${styles.title}`}>People</h1>
         <article className={styles.profile}>
           <h2>Jennifer Lee <span>(Artistic Director)</span></h2>
           <Image
-            src="/images/jennifer-lee.jpg"
-            alt="Jennifer Lee at a piano"
-            width={1024}
-            height={683}
+            src="/images/jennifer-lee-painting.png"
+            alt="Oil-painted portrait of Jennifer Lee at a piano"
+            width={1535}
+            height={1024}
             className={styles.portrait}
             priority
           />
